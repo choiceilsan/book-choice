@@ -1,5 +1,5 @@
-const C='reading-v1';
-const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const C='reading-v2';
+const F=['./','./index.html','./manifest.webmanifest','./icon-192_3.png','./icon-512_3.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
